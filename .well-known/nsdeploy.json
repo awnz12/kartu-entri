@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "kartu_entri",
+        "vetting_desk"
+      ],
+      "front_man": "vetting_desk",
+      "network": "kartu_entri",
+      "url": "kartu_entri"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Entri — Opportunity Vetting Desk</title>
+<meta name="description" content="Check bounty, contest and hackathon eligibility, reward reality and odds before you start work. Deterministic GO / WAIT / SKIP entry cards for small creators.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-row">
+    <h1>Kartu Entri</h1>
+    <button id="lang-toggle" type="button" aria-label="Switch language">Bahasa Indonesia</button>
+  </div>
+  <p class="tagline" data-en="Before you spend days on a bounty, check three things: are you eligible, is the reward real money, and can you actually win? Kartu Entri scores it deterministically — GO, WAIT, or SKIP."
+     data-id="Sebelum habis berhari-hari buat bounty, cek tiga hal: kamu eligible nggak, hadiahnya uang beneran nggak, dan peluang menangnya masuk akal nggak? Kartu Entri ngitung skornya deterministik — GAS, TUNGGU, atau SKIP."></p>
+  <p class="story" data-en="Born from a real loss: two regional-only bounties were almost worked on before anyone checked the country rule. Eligibility first, always."
+     data-id="Lahir dari kejadian nyata: dua bounty regional hampir dikerjakan sebelum ada yang cek aturan negaranya. Eligibility dulu, selalu."></p>
+</header>
+
+<main>
+  <section aria-labelledby="list-heading">
+    <h2 id="list-heading" data-en="Opportunities" data-id="Peluang"></h2>
+    <p class="note" data-en="Cards marked Sample are illustrative examples modelled on real listing patterns, not live listings. Add your own below or ask the assistant."
+       data-id="Kartu bertanda Sample adalah contoh ilustrasi dari pola listing nyata, bukan listing live. Tambah punyamu di bawah atau tanya asistennya."></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="add-heading" class="panel">
+    <h2 id="add-heading" data-en="Check an opportunity" data-id="Cek peluang"></h2>
+    <form id="add-form">
+      <label><span data-en="Title" data-id="Judul"></span>
+        <input name="title" required maxlength="120" placeholder="e.g. Creator challenge XYZ"></label>
+      <div class="grid">
+        <label><span data-en="Prize pool (USD)" data-id="Pool hadiah (USD)"></span>
+          <input name="poolUsd" type="number" min="0" step="any" value="1000"></label>
+        <label><span data-en="Paid places" data-id="Tempat berbayar"></span>
+          <input name="paidPlaces" type="number" min="0" step="1" value="10"></label>
+        <label><span data-en="Entrants so far" data-id="Peserta sejauh ini"></span>
+          <input name="entrants" type="number" min="0" step="1" value="100"></label>
+        <label><span data-en="Entry fee (USD)" data-id="Biaya masuk (USD)"></span>
+          <input name="feeUsd" type="number" min="0" step="any" value="0"></label>
+        <label><span data-en="Days to deadline" data-id="Hari ke deadline"></span>
+          <input name="deadlineDays" type="number" min="0" step="1" value="7"></label>
+        <label><span data-en="Effort (hours)" data-id="Usaha (jam)"></span>
+          <input name="effortHours" type="number" min="1" step="any" value="6"></label>
+        <label><span data-en="Reward type" data-id="Jenis hadiah"></span>
+          <select name="rewardType">
+            <option value="cash">Cash / stablecoin</option>
+            <option value="draw">Draw / lottery</option>
+            <option value="points">Points (no cash value announced)</option>
+            <option value="test">Test tokens</option>
+          </select></label>
+        <label><span data-en="Your country eligibility" data-id="Eligibility negaramu"></span>
+          <select name="eligibility">
+            <option value="open">Open to my country</option>
+            <option value="unclear">Unclear — not stated</option>
+            <option value="regional_other">Regional — other country only</option>
+            <option value="excluded">My country is excluded</option>
+          </select></label>
+        <label><span data-en="Judging" data-id="Penilaian"></span>
+          <select name="judging">
+            <option value="measurable">Measurable score</option>
+            <option value="subjective">Subjective judges</option>
+            <option value="views">Views / engagement</option>
+          </select></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" name="requiresDeposit"> <span data-en="Requires deposit / funding" data-id="Butuh deposit / modal"></span></label>
+        <label><input type="checkbox" name="requiresKyc"> <span data-en="KYC to get paid" data-id="KYC buat cair"></span></label>
+        <label><input type="checkbox" name="requiresSocialPost"> <span data-en="Requires my social post" data-id="Butuh posting sosmed saya"></span></label>
+      </div>
+      <button type="submit" data-en="Score it" data-id="Hitung skor"></button>
+    </form>
+    <pre id="entry-card" class="entry-card" hidden></pre>
+    <button id="copy-card" type="button" hidden data-en="Copy entry card" data-id="Copy kartu entri"></button>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Vetting Desk</h2>
+    <p>Describe a bounty or contest and the desk checks eligibility, reward reality and odds, then issues a GO / WAIT / SKIP entry card. Other agent websites can call this network too.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-en="Kartu Entri never promises income. Points and test tokens are scored as $0 until a project proves otherwise. Always quote eligibility verbatim from the official rules."
+     data-id="Kartu Entri nggak pernah janji penghasilan. Poin dan token test dihitung $0 sampai proyeknya membuktikan sebaliknya. Selalu kutip eligibility persis dari rules resmi."></p>
+</footer>
+
+<script type="module">
+import { App, Scoring } from "./script.js";
+App.page.restore();
+let lang = "en";
+const LABEL_ID = { GO: "GAS", WAIT: "TUNGGU", SKIP: "SKIP" };
+
+function applyLang() {
+  document.documentElement.lang = lang === "id" ? "id" : "en";
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    el.textContent = lang === "id" ? el.dataset.id : el.dataset.en;
+  });
+  document.querySelector("#lang-toggle").textContent = lang === "id" ? "English" : "Bahasa Indonesia";
+  App.page.lang = lang;
+  renderCards();
+}
+document.querySelector("#lang-toggle").addEventListener("click", () => {
+  lang = lang === "en" ? "id" : "en";
+  applyLang();
+});
+
+function renderCards() {
+  const wrap = document.querySelector("#cards");
+  wrap.innerHTML = "";
+  for (const opp of App.page.opportunities) {
+    const r = Scoring.score(opp);
+    const label = lang === "id" ? LABEL_ID[r.label] : r.label;
+    const card = document.createElement("article");
+    card.className = `card ${r.label.toLowerCase()}`;
+    card.innerHTML = `
+      <div class="card-head"><h3></h3><span class="badge">${label} · ${r.score}/100</span></div>
+      <p class="meta">Pool $${opp.poolUsd} · ${opp.paidPlaces} paid · ~${opp.entrants} entrants · fee $${opp.feeUsd} · ${opp.deadlineDays}d left</p>
+      <p class="meta">${opp.rewardType} · eligibility: ${opp.eligibility} · judging: ${opp.judging}</p>
+      <ul>${r.reasons.slice(0, 4).map((x) => `<li>${x}</li>`).join("")}</ul>
+      <button type="button" class="shortlist">${App.page.shortlist.has(opp.id) ? "★ Shortlisted" : "☆ Shortlist"}</button>`;
+    card.querySelector("h3").textContent = opp.title;
+    card.querySelector(".shortlist").addEventListener("click", () => {
+      App.page.shortlistOpportunity(opp.id, !App.page.shortlist.has(opp.id));
+      renderCards();
+    });
+    wrap.append(card);
+  }
+}
+
+document.querySelector("#add-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.target).entries());
+  for (const k of ["requiresDeposit", "requiresKyc", "requiresSocialPost"]) data[k] = Boolean(data[k]);
+  const added = App.page.addOpportunity(data);
+  const pre = document.querySelector("#entry-card");
+  const copy = document.querySelector("#copy-card");
+  if (added.ok) {
+    pre.textContent = added.card;
+    pre.hidden = false;
+    copy.hidden = false;
+    copy.onclick = () => navigator.clipboard?.writeText(added.card);
+    renderCards();
+    pre.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else {
+    pre.textContent = added.reason;
+    pre.hidden = false;
+  }
+});
+
+applyLang();
+</script>
+</body>
+</html>

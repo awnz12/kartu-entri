@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "kartu_entri"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
